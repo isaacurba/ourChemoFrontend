@@ -132,7 +132,7 @@ export function RegisterPage() {
             setUserName(e.target.value)
             if (errors.userName) setErrors((prev) => ({ ...prev, userName: undefined }))
           }}
-          hint="Usernames are normalized to lowercase by the backend."
+          hint="Stored in lowercase for consistent sign-in."
           error={errors.userName}
           leftElement={<User className="h-4 w-4" />}
           required
