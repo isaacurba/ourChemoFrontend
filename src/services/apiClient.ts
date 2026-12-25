@@ -3,6 +3,10 @@ import type { ApiErrorInfo } from '../types/api'
 
 const configuredBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
 
+if (import.meta.env.PROD && !configuredBaseUrl) {
+  throw new Error('VITE_API_BASE_URL must be set to the backend origin in production.')
+}
+
 export const API_BASE_URL = configuredBaseUrl
 
 const NETWORK_ERROR_MESSAGE =

@@ -34,6 +34,8 @@ VITE_API_BASE_URL=
 VITE_API_PROXY_TARGET=http://localhost:8080
 ```
 
+For Vercel production deployments, set `VITE_API_BASE_URL` to the backend origin (for example, `https://newchemo.onrender.com`) in the project's Environment Variables and redeploy. Vite embeds this value at build time; `API_BASE_URL` without the `VITE_` prefix is not exposed to the frontend. The frontend sends authentication requests to `/api/auth/login` and `/api/auth/register` on that backend.
+
 ## Scripts
 
 ```powershell
